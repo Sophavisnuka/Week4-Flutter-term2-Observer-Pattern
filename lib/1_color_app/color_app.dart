@@ -63,12 +63,13 @@ class ColorTapsScreen extends StatelessWidget {
       builder: (context, child) {
         return Scaffold(
           appBar: AppBar(title: Text('Color Taps')),
-          body: Column(
-            children: [
-              ColorTap(type: CardType.red,),
-              ColorTap(type: CardType.blue,),
-            ],
-          ),
+          body: ListView.builder(
+            itemCount: CardType.values.length,
+            itemBuilder: (context, index) {
+              final CardType type = CardType.values[index];
+              return ColorTap(type: type);
+            }
+          )
         );
       }
     );
@@ -83,7 +84,7 @@ class ColorTap extends StatelessWidget {
     required this.type,
   });
 
-  Color get backgroundColor => type == CardType.red ? Colors.red : Colors.blue;
+  Color get backgroundColor => type.color;
 
   @override
   Widget build(BuildContext context) {
@@ -125,13 +126,16 @@ class StatisticsScreen extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(title: Text('Statistics')),
           body: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('Red Taps: ${colorService.getTapCount(CardType.red)}', style: TextStyle(fontSize: 24)),
-                Text('Blue Taps: ${colorService.getTapCount(CardType.blue)}', style: TextStyle(fontSize: 24)),
-              ],
-            ),
+            child: ListView.builder(
+              itemCount: CardType.values.length,
+              itemBuilder: (context, index) {
+                final CardType type = CardType.values[index];
+                return Text(
+                  '${type.name.toUpperCase()} Taps: ${colorService.getTapCount(type)}',
+                  style: const TextStyle(fontSize: 24),
+                );
+              },
+            )
           ),
         );
       }
