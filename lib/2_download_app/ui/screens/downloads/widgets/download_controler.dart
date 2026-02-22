@@ -16,7 +16,8 @@ class DownloadController extends ChangeNotifier {
   // DATA
   Ressource ressource;
   DownloadStatus _status = DownloadStatus.notDownloaded;
-  double _progress = 0.0;         // 0.0 → 1.0
+  double _progress = 0.0;
+  double download = 0.0;
 
   // GETTERS
   DownloadStatus get status => _status;
@@ -31,14 +32,26 @@ class DownloadController extends ChangeNotifier {
     notifyListeners();
     // 2 – Loop 10 times and increment the download progress (0 -> 0.1 -> 0.2 )
     //      - Wait 1 second :  await Future.delayed(const Duration(milliseconds: 1000));
-    for (int i = 0; i < 10; i++) {
+    for (int i = 1; i <= 10; i++) {
       await Future.delayed(const Duration(milliseconds: 1000));
-      _progress = i / 10;
+      _progress = (i / 10) * 100;
+      download = (ressource.size * _progress)/ 100;
       notifyListeners();
     }
     // 3 – set status to downloaded
     _status = DownloadStatus.downloaded;
     notifyListeners();
+  }
+
+  IconData? iconApp(DownloadStatus status) {
+    if (status == DownloadStatus.notDownloaded) {
+      return Icons.download;
+    } else if (status == DownloadStatus.downloading) {
+      return Icons.downloading_outlined;
+    } else if (status == DownloadStatus.downloaded) {
+      return Icons.folder;
+    } 
+    return null;
   }
 }
 
